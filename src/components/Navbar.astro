@@ -1,7 +1,12 @@
 ---
+import Logo from "@/components/Logo.astro";
 import { ModeToggle } from "@/components/ModeToggle";
 import { NoiseBackground } from "@/components/ui/noise-background";
 import { PricingPopup } from "@/components/PricingPopup";
+
+// The address of the app, set as PUBLIC_APP_URL. Until it is set, the button leads to the waitlist.
+const appUrl = import.meta.env.PUBLIC_APP_URL?.replace(/\/$/, "");
+const getStarted = appUrl ? `${appUrl}/sign-up` : "#early-access";
 ---
 
 <nav
@@ -11,9 +16,7 @@ import { PricingPopup } from "@/components/PricingPopup";
     class="container relative mx-auto px-6 h-16 flex items-center justify-between"
   >
     <div class="flex items-center gap-2">
-      <div class="text-xl font-bold text-foreground tracking-tighter">
-        Qylos AI
-      </div>
+      <Logo class="h-7 w-auto text-foreground" />
     </div>
 
     <div
@@ -41,7 +44,7 @@ import { PricingPopup } from "@/components/PricingPopup";
           ]}
         >
           <a
-            href="#early-access"
+            href={getStarted}
             class="inline-flex items-center justify-center h-full w-full cursor-pointer rounded-full bg-gradient-to-r from-neutral-100 via-neutral-100 to-white px-4 py-2 text-black shadow-[0px_2px_0px_0px_var(--color-neutral-50)_inset,0px_0.5px_1px_0px_var(--color-neutral-400)] transition-all duration-100 active:scale-98 dark:from-black dark:via-black dark:to-neutral-900 dark:text-white dark:shadow-[0px_1px_0px_0px_var(--color-neutral-950)_inset,0px_1px_0px_0px_var(--color-neutral-800)]"
           >
             Get Started &rarr;

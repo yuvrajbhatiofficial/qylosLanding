@@ -1,3 +1,4 @@
+"use client";
 import { cn } from "@/lib/utils";
 
 export default function Hero() {
@@ -15,7 +16,7 @@ export default function Hero() {
                     className="mb-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out fill-mode-both"
                 >
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/60">
-                        Let Your Code <br /> Do the Talking.
+                        Let Your Code <br /> Do the Talking with Abhijeet.
                     </h1>
                     <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
                         Generate technical blogs, changelogs, and product content straight from your GitHub repo.
