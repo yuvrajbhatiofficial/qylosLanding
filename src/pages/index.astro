@@ -1,27 +1,41 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Navbar from '@/components/Navbar.astro';
-import Hero from '@/components/Hero';
-import FeatureShowcase from '@/components/FeatureShowcase';
-import Testimonials from '@/components/Testimonials';
-import Newsletter from '@/components/Newsletter';
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Hero from "@/components/Hero";
+import Film from "@/components/Film";
+import Thread from "@/components/Thread";
+import Playground from "@/components/Playground";
+import CodeToPost from "@/components/CodeToPost";
+import Secrets from "@/components/Secrets";
+import Waitlist from "@/components/Waitlist";
+import GetStarted from "@/components/GetStarted";
+import { appUrl, getStarted } from "@/lib/links";
 ---
 
-<Layout 
-    title="Qylos AI | Generate Content from GitHub Repositories"
-    description="Qylos AI automatically analyzes your GitHub repositories and generates platform-ready content for LinkedIn, Twitter, Dev.to, and more. Let your code do the talking."
+<Layout
+    title="Qylos AI | Let Your Code Do the Talking"
+    description="Qylos reads your GitHub repository and writes the README, changelog, launch kit and posts for LinkedIn, X, Dev.to, Reddit and Medium. Your secrets are kept from the AI."
 >
+	<div id="top"></div>
 	<Navbar />
 	<main>
-		<Hero />
-		<FeatureShowcase client:visible />
-		<Testimonials client:visible />
-		<Newsletter client:visible />
+		<Hero client:load><GetStarted client:load href={getStarted} big /></Hero>
+		<Film client:load />
+		<Thread client:visible />
+		<Playground client:visible />
+		<CodeToPost client:visible />
+		<Secrets client:visible />
+		<Thread client:visible turn={-1} />
+		<section id="price" class="relative scroll-mt-20 px-4 pb-28 pt-6 text-center md:pb-40">
+			<h2 class="bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-[clamp(5rem,21vw,20rem)] font-bold leading-[0.95] tracking-[-0.05em] text-transparent">$29 once</h2>
+			<p class="mx-auto mt-8 max-w-lg text-balance text-lg text-muted-foreground md:text-xl">Try five pieces for free. Then pay one time for 300 more and every feature. No subscription.</p>
+			<div id="early-access" class="mt-10 flex scroll-mt-[50vh] justify-center">
+				{appUrl ? <GetStarted client:visible href={getStarted} big /> : <Waitlist client:visible />}
+			</div>
+		</section>
 	</main>
-    
-    <footer class="py-10 border-t border-white/10 text-center text-muted-foreground text-sm">
-        <div class="container mx-auto px-4">
-            <p>&copy; {new Date().getFullYear()} Qylos AI. All rights reserved.</p>
-        </div>
-    </footer>
+	<footer class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-border px-4 py-8 text-sm text-muted-foreground">
+		<p>&copy; {new Date().getFullYear()} Qylos AI. All rights reserved.</p>
+		{appUrl && <><a class="hover:text-foreground" href={`${appUrl}/privacy`}>Privacy</a><a class="hover:text-foreground" href={`${appUrl}/terms`}>Terms</a><a class="hover:text-foreground" href={`${appUrl}/refunds`}>Refunds</a></>}
+	</footer>
 </Layout>

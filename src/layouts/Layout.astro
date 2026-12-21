@@ -47,8 +47,9 @@ const { title, description } = Astro.props;
         </script>
     </head>
     <body
-        class="bg-background text-foreground min-h-screen font-sans antialiased overflow-x-hidden selection:bg-primary/20"
+        class="bg-background text-foreground min-h-screen font-sans antialiased overflow-x-clip selection:bg-primary/20"
     >
         <slot />
+        <script src="@/scripts/page.ts"></script>
     </body>
 </html>

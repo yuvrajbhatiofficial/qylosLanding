@@ -1,0 +1,23 @@
+{
+  "name": "qylos-landing-video",
+  "private": true,
+  "description": "The product film on the landing page, made with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Wide ../public/film/qylos.mp4 && remotion render Tall ../public/film/qylos-tall.mp4 && npm run poster",
+    "poster": "remotion still Wide ../public/film/poster.jpg --frame=1230 --jpeg-quality=82 && remotion still Tall ../public/film/poster-tall.jpg --frame=1230 --jpeg-quality=82"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@remotion/cli": "^4.0.551",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
